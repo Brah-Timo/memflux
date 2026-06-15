@@ -1,0 +1,122 @@
+{
+  "name": "memflux",
+  "version": "1.0.0",
+  "description": "Intelligent AI response caching middleware — reduce costs and latency for LLM-powered applications",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./storage/redis.store": {
+      "types": "./dist/storage/redis.store.d.ts",
+      "import": "./dist/storage/redis.store.js",
+      "require": "./dist/storage/redis.store.cjs"
+    },
+    "./storage/sqlite.store": {
+      "types": "./dist/storage/sqlite.store.d.ts",
+      "import": "./dist/storage/sqlite.store.js",
+      "require": "./dist/storage/sqlite.store.cjs"
+    },
+    "./middleware/index": {
+      "types": "./dist/middleware/index.d.ts",
+      "import": "./dist/middleware/index.js",
+      "require": "./dist/middleware/index.cjs"
+    },
+    "./adapters/gemini.adapter": {
+      "types": "./dist/adapters/gemini.adapter.d.ts",
+      "import": "./dist/adapters/gemini.adapter.js",
+      "require": "./dist/adapters/gemini.adapter.cjs"
+    }
+  },
+  "scripts": {
+    "build": "npm run clean && tsup",
+    "build:watch": "tsup --watch",
+    "clean": "node -e \"['dist','coverage'].forEach(d=>{try{require('fs').rmSync(d,{recursive:true,force:true})}catch(_){}})\"",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix",
+    "prepublishOnly": "npm run build && npm run typecheck && npm test",
+    "release:patch": "npm version patch && npm publish",
+    "release:minor": "npm version minor && npm publish",
+    "release:major": "npm version major && npm publish"
+  },
+  "keywords": [
+    "ai",
+    "cache",
+    "llm",
+    "gemini",
+    "openai",
+    "middleware",
+    "redis",
+    "sqlite",
+    "semantic-cache",
+    "memflux",
+    "cost-reduction",
+    "latency",
+    "express",
+    "nodejs",
+    "typescript"
+  ],
+  "author": {
+    "name": "memflux contributors",
+    "url": "https://github.com/Brah-Timo/memflux"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Brah-Timo/memflux.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Brah-Timo/memflux/issues"
+  },
+  "homepage": "https://github.com/Brah-Timo/memflux#readme",
+  "dependencies": {
+    "lru-cache": "^10.2.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "tsup": "^8.5.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.0",
+    "ts-node": "^10.9.0",
+    "@types/node": "^20.12.0",
+    "@types/jest": "^29.5.0",
+    "@types/express": "^4.17.21",
+    "rimraf": "^3.0.2",
+    "eslint": "^8.57.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0"
+  },
+  "peerDependencies": {
+    "express": ">=4.0.0",
+    "ioredis": ">=5.0.0",
+    "better-sqlite3": ">=9.0.0",
+    "@google/generative-ai": ">=0.11.0"
+  },
+  "peerDependenciesMeta": {
+    "express": { "optional": true },
+    "ioredis": { "optional": true },
+    "better-sqlite3": { "optional": true },
+    "@google/generative-ai": { "optional": true }
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "overrides": {
+    "esbuild": "^0.28.1"
+  }
+}
+
